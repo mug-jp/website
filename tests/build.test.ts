@@ -29,7 +29,7 @@ test('every article and listing has prerendered content and valid local URLs', (
             page === ''
                 ? /Organizers/
                 : page === 'posts'
-                  ? /class="truncate"/
+                  ? /class="truncate[ "]/
                   : /(?:<h[12]|Published At:)/,
             `Missing content: ${file}`,
         );

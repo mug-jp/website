@@ -97,7 +97,8 @@ vim-hybrid theme by w0ng (https://github.com/w0ng/vim-hybrid)
         margin-bottom: 1rem;
         font-size: 24px;
         font-weight: bold;
-        border-bottom: solid 2px gray;
+        color: var(--text);
+        border-bottom: solid 2px var(--line);
     }
 
     & h2 {
@@ -105,12 +106,14 @@ vim-hybrid theme by w0ng (https://github.com/w0ng/vim-hybrid)
         margin-bottom: 1rem;
         font-size: 21px;
         font-weight: bold;
-        border-bottom: solid 1px gray;
+        color: var(--text);
+        border-bottom: solid 1px var(--line);
     }
 
     & h3 {
         margin-top: 1rem;
         margin-bottom: 0.5rem;
+        color: var(--text);
         font-size: 18px;
         font-weight: bold;
     }
@@ -120,7 +123,7 @@ vim-hybrid theme by w0ng (https://github.com/w0ng/vim-hybrid)
     }
 
     & a {
-        color: #0af;
+        color: var(--accent);
         transition: opacity 0.1s linear;
     }
 
@@ -142,7 +145,7 @@ vim-hybrid theme by w0ng (https://github.com/w0ng/vim-hybrid)
 
     & th,
     & td {
-        border: 1px solid #ccc;
+        border: 1px solid var(--line);
         padding: 8px;
         text-align: left;
     }

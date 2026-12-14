@@ -10,7 +10,7 @@ export default function LayoutHeader() {
     }, [isDarkMode]);
 
     return (
-        <header className="p-2 flex items-center justify-between">
+        <header className="p-2 flex items-center justify-between font-latin text-text">
             <div className="flex gap-2 items-center">
                 <Link
                     to="/"

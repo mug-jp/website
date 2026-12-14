@@ -24,15 +24,19 @@ function Post() {
     const post = Route.useLoaderData();
     return (
         <div className="container">
-            <h1 className="text-xl md:text-4xl font-bold mb-2">{post.title}</h1>
+            <h1 className="text-xl md:text-4xl font-bold mb-2 text-text">
+                {post.title}
+            </h1>
             {post.author && (
-                <div>
+                <div className="text-text-muted">
                     Author:{' '}
                     <a href={`https://x.com/${post.author}`}>@{post.author}</a>
                 </div>
             )}
-            <div>Published At: {formatDate(post.publishedAt)}</div>
-            <div className="space-x-1">
+            <div className="text-text-muted">
+                Published At: {formatDate(post.publishedAt)}
+            </div>
+            <div className="space-x-1 text-text-muted">
                 <span>Tags:</span>
                 {post.tags.map((tag) => (
                     <span key={tag} className="tag">

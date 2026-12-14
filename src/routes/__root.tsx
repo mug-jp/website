@@ -41,7 +41,7 @@ function Root() {
                 <HeadContent />
             </head>
             <body className="dark">
-                <div className="sticky top-0">
+                <div className="sticky top-0 z-10 bg-surface border-b">
                     <LayoutHeader />
                 </div>
                 <div className="p-2">
