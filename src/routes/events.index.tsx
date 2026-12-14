@@ -13,18 +13,22 @@ function Events() {
         <main className="flex justify-center p-8">
             <div className="w-full md:w-[600px] flex flex-col gap-8">
                 <div>
-                    <h2 className="text-2xl font-bold mb-4">General Events</h2>
+                    <h2 className="section-heading font-latin text-2xl mb-4">
+                        General Events
+                    </h2>
                     <div className="flex flex-col gap-4">
                         {content.events.map((event) => (
                             <div
                                 key={event.slug}
                                 className="flex flex-col gap-1"
                             >
-                                <span>{formatDate(event.plannedDate)}</span>
+                                <span className="font-latin text-text-muted">
+                                    {formatDate(event.plannedDate)}
+                                </span>
                                 <Link
                                     to="/events/$slug/"
                                     params={{ slug: event.slug }}
-                                    className="truncate"
+                                    className="truncate text-accent font-medium"
                                 >
                                     {event.title}
                                 </Link>
@@ -33,7 +37,7 @@ function Events() {
                     </div>
                 </div>
                 <div>
-                    <h2 className="text-2xl font-bold mb-4">
+                    <h2 className="section-heading font-latin text-2xl mb-4">
                         MUG-JP Space (radio)
                     </h2>
                     <div className="flex flex-col gap-4">
@@ -42,8 +46,13 @@ function Events() {
                                 key={episode.url}
                                 className="flex flex-col gap-1"
                             >
-                                <span>{formatDate(episode.plannedDate)}</span>
-                                <a href={episode.url} className="truncate">
+                                <span className="font-latin text-text-muted">
+                                    {formatDate(episode.plannedDate)}
+                                </span>
+                                <a
+                                    href={episode.url}
+                                    className="truncate text-accent font-medium"
+                                >
                                     {episode.title}
                                 </a>
                             </div>
@@ -53,11 +62,13 @@ function Events() {
                                 key={space.slug}
                                 className="flex flex-col gap-1"
                             >
-                                <span>{formatDate(space.plannedDate)}</span>
+                                <span className="font-latin text-text-muted">
+                                    {formatDate(space.plannedDate)}
+                                </span>
                                 <Link
                                     to="/events/spaces/$slug/"
                                     params={{ slug: space.slug }}
-                                    className="truncate"
+                                    className="truncate text-accent font-medium"
                                 >
                                     {space.title}
                                 </Link>

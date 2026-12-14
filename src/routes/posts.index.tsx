@@ -14,20 +14,19 @@ function Posts() {
             <div className="w-full md:w-[600px] flex flex-col gap-10">
                 {content.posts.map((post) => (
                     <div key={post.slug} className="flex flex-col gap-1">
-                        <span>{formatDate(post.publishedAt)}</span>
+                        <span className="font-latin text-text-muted">
+                            {formatDate(post.publishedAt)}
+                        </span>
                         <Link
                             to="/posts/$slug/"
                             params={{ slug: post.slug }}
-                            className="truncate"
+                            className="truncate text-accent font-medium"
                         >
                             {post.title}
                         </Link>
                         <div className="flex gap-1">
                             {post.tags.map((tag) => (
-                                <span
-                                    key={tag}
-                                    className="bg-gray-400 dark:bg-gray-600 rounded-md px-1 text-sm"
-                                >
+                                <span key={tag} className="tag">
                                     {tag}
                                 </span>
                             ))}

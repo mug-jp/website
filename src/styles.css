@@ -1,16 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap');
+/* Tokens from the "MapLibre MUG-JP" design system. Alata has no Japanese glyphs: use font-latin only on Latin-only text. */
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=M+PLUS+2:wght@400;500;700&display=swap');
 
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the previous border and control defaults after the Tailwind v4 upgrade. */
+@theme inline {
+    --font-latin: Alata, Arial, sans-serif;
+    --font-jp: 'M PLUS 2', Arial, sans-serif;
+    --color-brand-blue: #285daa;
+    --color-brand-sky: #95befa;
+    --color-brand-ink: #111725;
+    --color-on-brand: #f7f9fc;
+    --color-surface: var(--surface);
+    --color-surface-tint: var(--surface-tint);
+    --color-card: var(--card);
+    --color-line: var(--line);
+    --color-text: var(--text);
+    --color-text-body: var(--text-body);
+    --color-text-muted: var(--text-muted);
+    --color-accent: var(--accent);
+    --radius-sm: 4px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-shot: 0 12px 40px rgba(17, 23, 37, 0.18);
+}
+
+:root {
+    --surface: #f7f9fc;
+    --surface-tint: #e6eefb;
+    --card: #fcfdff;
+    --line: #c9d7ee;
+    --text: #111725;
+    --text-body: #3b4559;
+    --text-muted: #5a6477;
+    --accent: #285daa;
+}
+
+.dark {
+    --surface: #111725;
+    --surface-tint: rgba(149, 190, 250, 0.12);
+    --card: rgba(149, 190, 250, 0.12);
+    --line: rgba(149, 190, 250, 0.4);
+    --text: #f7f9fc;
+    --text-body: #d6e2f5;
+    --text-muted: #9aa6ba;
+    --accent: #95befa;
+}
+
 @layer base {
     *,
     ::before,
     ::after {
-        border-color: var(--color-gray-200);
+        border-color: var(--line);
     }
     button,
     [role='button'] {
@@ -18,35 +60,51 @@
     }
 }
 
-:root {
-    --foreground-rgb: 0, 0, 0;
-    --background-start-rgb: 255, 255, 255;
-    --background-end-rgb: 255, 255, 255;
-}
-
-:root .dark {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-}
-
 body {
-    font-family: 'Alata', 'Zen Kaku Gothic New', sans-serif;
+    font-family: var(--font-jp);
     min-height: 100vh;
-    color: rgb(var(--foreground-rgb));
-    background: linear-gradient(
-            to bottom,
-            transparent,
-            rgb(var(--background-end-rgb))
-        )
-        rgb(var(--background-start-rgb));
-
+    color: var(--text-body);
+    background: var(--surface);
     transition: all 0.2s;
 }
 
 a:hover {
     transition: all 0.2s;
     opacity: 0.8;
+}
+
+/* Section bar: 96x8, left half brand-blue (on-brand on ink), right half brand-sky. */
+.section-heading {
+    color: var(--text);
+    &::before {
+        content: '';
+        display: block;
+        width: 48px;
+        height: 4px;
+        margin-bottom: 12px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(
+            to right,
+            var(--color-brand-blue) 50%,
+            var(--color-brand-sky) 50%
+        );
+    }
+    .dark &::before {
+        background: linear-gradient(
+            to right,
+            var(--color-on-brand) 50%,
+            var(--color-brand-sky) 50%
+        );
+    }
+}
+
+.tag {
+    display: inline-block;
+    padding: 0 10px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-tint);
+    color: var(--accent);
+    font-size: 0.875rem;
 }
 
 @layer utilities {

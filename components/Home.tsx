@@ -23,7 +23,9 @@ export default function Page() {
                 />
                 <div className="w-full md:w-[480px] text-center">
                     MapLibre User Group Japan (MUG-JP)は、
-                    <a href="https://maplibre.org/">MapLibre</a>
+                    <a href="https://maplibre.org/" className="text-accent">
+                        MapLibre
+                    </a>
                     エコシステムの日本での普及を目指し2023年に設立されました。
                 </div>
                 <div className="flex gap-4 justify-center items-center">
@@ -52,7 +54,9 @@ export default function Page() {
                 </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-8">
-                <h1 className="text-3xl font-bold">Organizers</h1>
+                <h1 className="section-heading text-center [&::before]:mx-auto font-latin text-3xl">
+                    Organizers
+                </h1>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-12">
                     <Member
                         name="Yasunori Kirimoto"
@@ -107,16 +111,18 @@ export default function Page() {
                 </div>
             </div>
             <div className="flex flex-col items-center justify-center gap-y-8">
-                <h1 className="text-3xl font-bold">Contributors</h1>
+                <h1 className="section-heading text-center [&::before]:mx-auto font-latin text-3xl">
+                    Contributors
+                </h1>
                 <div className="w-full max-w-[800px] h-[400px] md:h-[600px]">
                     <iframe
                         title="MUG-JP contributors"
-                        className="w-full h-full rounded-md"
+                        className="w-full h-full rounded-lg border"
                         src="https://contributors.mug-jp.org/?logo=false"
                     ></iframe>
                     <a
                         href="https://contributors.mug-jp.org"
-                        className="text-end block text-gray-500"
+                        className="text-end block font-latin text-text-muted"
                     >
                         https://contributors.mug-jp.org/
                     </a>
